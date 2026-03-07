@@ -1,0 +1,52 @@
+[
+    {
+        "name": "file0.ini",
+        "old_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\file0.ini",
+        "new_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\system\\file0.ini"
+    },
+    {
+        "name": "file1.txt",
+        "old_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\file1.txt",
+        "new_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\documents\\file1.txt"
+    },
+    {
+        "name": "file2.pdf",
+        "old_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\file2.pdf",
+        "new_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\documents\\file2.pdf"
+    },
+    {
+        "name": "file3.docx",
+        "old_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\file3.docx",
+        "new_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\documents\\file3.docx"
+    },
+    {
+        "name": "file4.xlsx",
+        "old_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\file4.xlsx",
+        "new_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\documents\\file4.xlsx"
+    },
+    {
+        "name": "file5.png",
+        "old_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\file5.png",
+        "new_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\images\\file5.png"
+    },
+    {
+        "name": "file6.jpeg",
+        "old_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\file6.jpeg",
+        "new_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\images\\file6.jpeg"
+    },
+    {
+        "name": "file7.mp4",
+        "old_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\file7.mp4",
+        "new_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\video\\file7.mp4"
+    },
+    {
+        "name": "file8.mp3",
+        "old_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\file8.mp3",
+        "new_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\audio\\file8.mp3"
+    },
+    {
+        "name": "file9.wav",
+        "old_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\file9.wav",
+        "new_loc": "C:\\Users\\Anish\\Desktop\\NEKO\\Learnings\\Python\\DirectoryOrganizer\\tc\\audio\\file9.wav"
+    }
+]
