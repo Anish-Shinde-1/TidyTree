@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tidytree"
+version = "0.2.0"
+description = "A fast, zero-dependency CLI tool to organize directory files by extension."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Anish Shinde" },
+]
+dependencies = []
+
+[project.scripts]
+tidytree = "main:main"
+
+[tool.setuptools]
+py-modules = ["main", "models", "organizer", "extmap"]

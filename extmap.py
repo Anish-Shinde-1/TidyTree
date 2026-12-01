@@ -1,5 +1,7 @@
 
-EXTENSION_MAP = {
+DEFAULT_CATEGORY: str = "other"
+
+EXTENSION_MAP: dict[str, str] = {
 
     # Images
     ".jpg": "images",

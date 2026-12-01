@@ -1,27 +1,35 @@
-# TidyTree : CLI File Organizer
+# TidyTree
 
-A simple and fast **command-line tool to organize files in a directory** by automatically grouping them into categorized folders based on file extensions.
+A simple, fast, and safe **command-line tool to organize files in a directory** by automatically grouping them into categorized folders based on file extensions.
 
-It scans a directory, determines file types, and moves them into folders like:
+It scans a directory, classifies files by extension, builds an in-memory move plan, and moves them into folders like:
 
 ```
 documents/
 images/
 audio/
 video/
+archives/
+code/
 system/
+other/
 ```
+
 ---
+
 ## Features
 
-* Organize files by **extension-based categories**
-* Automatically **create folders when needed**
-* **Dry-run mode** to preview actions safely
-* Generates a **JSON move log** for transparency
-* Clean **CLI output with operation stages**
-* Modular architecture for easy extension
+* Organize files by **extension-based categories** (case-insensitive)
+* Supports **relative, absolute, and `~` (home) paths**
+* **Dry-run mode** (`--dry-run`) to preview actions safely
+* **Auto-rename on filename collisions** (`file (1).ext`), with optional `--on-conflict skip`
+* **Safe handling** of hidden dotfiles (skipped by default, opt-in via `--include-hidden`), symlinks, and file-vs-folder name collisions
+* **Centralized JSON move log** (`logs.json` stored in the TidyTree codebase directory) written after verified moves
+* **Undo support** (`--undo`) to revert the last organized batch and clean up empty folders
+* Zero external runtime dependencies (Python 3.10+ standard library only)
 
 ---
+
 ## Example
 
 Initial directory:
@@ -55,18 +63,14 @@ Test/
 │   ├── file2.pdf
 │   ├── file3.docx
 │   └── file4.xlsx
-│
 ├── images/
 │   ├── file5.png
 │   └── file6.jpeg
-│
 ├── audio/
 │   ├── file8.mp3
 │   └── file9.wav
-│
 ├── video/
 │   └── file7.mp4
-│
 └── system/
     └── file0.ini
 ```
@@ -82,73 +86,93 @@ git clone https://github.com/Anish-Shinde-1/TidyTree.git
 cd TidyTree
 ```
 
-No external dependencies are required.
-The tool uses only Python standard library modules.
+No external dependencies are required. Python **3.10+** is required.
 
-Python version:
+Optionally install as a local CLI command (`tidytree`) via `pyproject.toml`:
 
-```
-Python 3.10+
+```bash
+pip install -e .
 ```
 
 ---
 
 ## Usage
 
-Basic usage:
-
 ```bash
-py main.py -p <path_to_directory>
+py main.py -p <path_to_directory> [options]
 ```
-Current iteration of the tool only supports paths relative to the current working directory.
 
-Example:
+### Common Commands
+
+Organize a directory (relative, absolute, or `~` path):
 
 ```bash
 py main.py -p Downloads
+py main.py -p ~/Downloads
+py main.py -p "C:\Users\Anish\Downloads"
 ```
 
-```bash
-py main.py -p ./Anish/Documents/
-```
-
----
-
-## Dry Run Mode
-
-Preview what the tool will do without modifying any files.
+Preview without moving any files:
 
 ```bash
 py main.py -p Downloads --dry-run
 ```
 
-Example output:
+Skip conflicting filenames instead of auto-renaming:
 
+```bash
+py main.py -p Downloads --on-conflict skip
 ```
-[PLAN] file1.txt (.txt) → documents/
-[PLAN] file5.png (.png) → images/
-[PLAN] file8.mp3 (.mp3) → audio/
 
-[DRY-RUN] No files were moved.
+Include hidden dotfiles (such as `.env` or `.gitignore`):
+
+```bash
+py main.py -p Downloads --include-hidden
+```
+
+Suppress per-file progress output:
+
+```bash
+py main.py -p Downloads --quiet
+```
+
+---
+
+## Undo Mode
+
+Revert the last organized run using the centralized `logs.json` stored inside the TidyTree codebase:
+
+```bash
+py main.py --undo
+```
+
+Preview an undo without modifying files:
+
+```bash
+py main.py --undo --dry-run
+```
+
+Keep empty category folders after restoring files:
+
+```bash
+py main.py --undo --keep-empty-dirs
 ```
 
 ---
 
 ## Logging
 
-Each run generates a **logs.json** file containing the move plan.
-
-Example log entry:
+Each non-empty run updates the centralized **`logs.json`** file in the TidyTree codebase directory with the exact moves that succeeded:
 
 ```json
-{
-  "name": "file5.png",
-  "old_loc": "tc/file5.png",
-  "new_loc": "tc/images/file5.png"
-}
+[
+    {
+        "name": "file5.png",
+        "old_loc": "C:\\path\\to\\Test\\file5.png",
+        "new_loc": "C:\\path\\to\\Test\\images\\file5.png"
+    }
+]
 ```
-
-This log will later be used to implement **undo functionality**.
 
 ---
 
@@ -156,43 +180,37 @@ This log will later be used to implement **undo functionality**.
 
 ```
 TidyTree/
-│
-├── main.py        # CLI entry point
-├── models.py      # Entity model representing file operations
-├── organizer.py   # Folder creation and file movement logic
-├── extmap.py      # Extension → category mapping
-├── logs.json      # Generated move log
+├── main.py          # CLI entry point (tidytree)
+├── models.py        # Typed dataclasses for move plans and execution results
+├── organizer.py     # Scanning, conflict resolution, file moves, logging, and undo
+├── extmap.py        # Extension -> category mapping
+├── pyproject.toml   # Package and console-script metadata
+├── tests/           # Automated stdlib unittest suite
+└── logs.json        # Centralized move log (generated at runtime)
 ```
 
 ---
 
 ## Architecture
 
-The program follows a simple pipeline:
-
 ```
-Scan directory
-      ↓
-Classify files by extension
-      ↓
-Generate move plan
-      ↓
-Create folders
-      ↓
-Move files
-      ↓
-Write log
+Validate & Scan directory
+          ↓
+Classify files by extension (skip dirs, symlinks, hidden, protected)
+          ↓
+Generate in-memory ScanPlan
+          ↓
+Stage any file/folder name collisions & create folders
+          ↓
+Move files (auto-rename or skip on conflict, per-file error handling)
+          ↓
+Write succeeded moves to centralized logs.json
 ```
 
 ---
 
-## Future Improvements
+## Running Tests
 
-Potential features that could be added:
-
-* Undo using the JSON log
-* Recursive directory scanning
-* Duplicate file detection
-* Interactive mode
-
----
+```bash
+python -m unittest discover -s tests -v
+```
